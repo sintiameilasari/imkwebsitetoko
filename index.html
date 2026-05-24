@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Online Tia </title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        /* SCROLLBAR & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f0b8c1;
+            color: #4a4a4a;
+        }
+
+        /* ANNOUNCEMENT BAR (Paling Atas) */
+        .promo-top-bar {
+            background-color: #ffe5ec;
+            color: #ff3366;
+            text-align: center;
+            padding: 8px 0;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* MAIN HEADER */
+        header {
+            background-color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.08);
+        }
+
+        /* --- SEARCH CONTAINER STYLING --- */
+.search-container {
+    position: relative;
+    width: 150%;
+    max-width: 700px; /* Sesuaikan dengan lebar form kamu */
+    margin: 0 auto;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 12px 50px 12px 20px; /* Beri ruang 50px di kanan agar teks tidak menabrak ikon */
+    border: 2px solid #ffccd5;
+    border-radius: 25px;
+    outline: none;
+    font-size: 14px;
+    background-color: #fffdfd;
+    transition: all 0.3s ease;
+}
+
+/* Memasukkan tombol ke dalam input & menghilangkan kotak border hitam */
+.search-container button {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;      /* Menghilangkan background bawaan tombol */
+    border: none;          /* Menghilangkan kotak border hitam */
+    font-size: 18px;       /* Ukuran emojinya */
+    cursor: pointer;
+    padding: 8px 12px;
+    outline: none;
+}
+
+.search-container button:hover {
+    transform: translateY(-50%) scale(1.1); /* Efek membesar sedikit saat disentuh mouse */
+}
+
+
+/* --- RIGHT MENU STYLING (AKUN, WISHLIST, KERANJANG) --- */
+.header-right-menu {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+
+/* Membuat ikon dan tulisan berjejer vertikal (ke bawah) */
+.menu-item-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: 14px;       /* Ukuran teks menu */
+    color: #545050;
+    font-weight: 700;
+    gap: 6px;              /* Jarak antara ikon dan tulisan di bawahnya */
+    cursor: pointer;
+}
+
+.menu-item-vertical:hover {
+    color: #d8577f;        /* Berubah warna pink saat di-hover mouse */
+}
+
+
+/* styling edit profile/akun */
+
+.btn-edit {
+    background-color: #D34E86;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+    
+    /* TAMBAHKAN 3 BARIS INI */
+    position: relative !important;
+    z-index: 99999 !important;
+    pointer-events: auto !important; 
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: #D34E86;
+    outline: none;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-simpan {
+    flex: 1;
+    background-color: #D34E86;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-batal {
+    flex: 1;
+    background-color: #f0f0f0;
+    color: #333;
+    border: none;
+    padding: 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Styling untuk angka badge merah di atas keranjang belanja */
+.badge-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: #ff4d6d;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 6px;
+    min-width: 15px;
+    text-align: center;
+}
+
+        .navbar-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+        }
+
+        .logo {
+            font-family: 'Fredoka', cursive;
+            font-size: 28px;
+            color: #ff3366;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+        }
+
+        .search-container {
+            width: 45%;
+            display: flex;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1.5px solid #ffb3c1;
+            background-color: #fff5f7;
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .search-container input:focus {
+            border-color: #ff3366;
+            background-color: #fff;
+            box-shadow: 0 0 8px rgba(255, 51, 102, 0.15);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 7px;
+            top: 3px;
+            background-color: #ff3366;
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .search-btn:hover {
+            background-color: #e62254;
+        }
+
+        .icons-menu {
+            display: flex;
+            gap: 25px;
+        }
+
+        .icon-item {
+            text-decoration: none;
+            color: #666;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .icon-item span.emoji {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .icon-item:hover {
+            color: #ff3366;
+            transform: translateY(-2px);
+        }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: 5px;
+            background-color: #ff3366;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        /* NAVIGATION MENU BAR */
+        .nav-menu-bar {
+            background-color: #ffe5ec;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 5px 0;
+        }
+
+        .nav-menu-bar a {
+            text-decoration: none;
+            color: #ff3366;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 8px 20px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .nav-menu-bar a:hover, .nav-menu-bar a.active {
+            background-color: #ff3366;
+            color: white;
+        }
+
+        /* HERO BANNER SECTION */
+.hero-section {
+    padding: 40px 8%;
+}
+
+.hero-banner {
+    /* Menggunakan warna dasar pink melengkung yang mirip dengan background gambar kamu */
+    background: linear-gradient(135deg, #ff9ebb 0%, #ff609f 100%);
+    border-radius: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    height: 350px; /* Atur tinggi banner di sini */
+    padding: 0; /* Hapus semua padding bawaan */
+}
+
+.hero-text {
+    width: 50%;
+    z-index: 2;
+    padding-left: 8%; /* Beri jarak teks dari ujung kiri banner */
+}
+
+/* Sisi teks khusus untuk warna tulisan agar kontras dengan background pink */
+.hero-text h1 {
+    font-size: 38px;
+    color: #ffffff; /* Ubah ke putih agar lebih aesthetic dan terbaca */
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.hero-text h1 span {
+    color: #ffe5ec; /* Warna pink muda untuk teks sorotan */
+}
+
+.hero-text p {
+    font-size: 16px;
+    color: #ffe5ec;
+    margin-bottom: 30px;
+}
+
+.btn-belanja-pink {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #d8577f; /* Warna pink tua yang senada */
+  color: #ffffff; /* Warna teks putih agar kontras */
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 8px; /* Sudut melengkung halus */
+  transition: background-color 0.3s ease;
+}
+
+/* Efek saat kursor diarahkan ke tombol */
+.btn-belanja-pink:hover {
+  background-color: #be4369; 
+}
+
+/* KOTAK PEMBUNGKUS GAMBAR (SISI KANAN BANNER) */
+.hero-img-container {
+    width: 50%; /* Mengambil setengah area banner sebelah kanan */
+    height: 100%; /* Tinggi penuh dari atas ke bawah */
+    z-index: 1;
+}
+
+/* ELEMENT GAMBAR UTAMA */
+.hero-img {
+    width: 100%;
+    height: 100%;
+    top: 5%;
+    object-fit: cover; /* Membuat gambar melebar memenuhi kotak kanan */
+    object-position: top center; /* Memastikan objek utama di kiri gambar tidak terpotong */
+    
+}
+
+        /* SECTION TITLE COMMON */
+        .section-header {
+            padding: 40px 8% 10px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #2b2b2b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 22px;
+            background-color: #ff3366;
+            border-radius: 3px;
+        }
+
+        .view-all {
+            color: #ff3366;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* CATEGORIES POPULER */
+        .categories-container {
+            padding: 0 8%;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .category-item-card {
+            background-color: rgb(237, 99, 152);
+            border: 1px solid #ff00c8;
+            border-radius: 20px;
+            padding: 20px;
+            width: calc(16.66% - 13px);
+            min-width: 120px;
+            text-align: center;
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(255, 77, 121, 0.03);
+        }
+
+        .category-item-card:hover {
+            border-color: #ff3366;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 51, 102, 0.1);
+            color: #3f3e36;
+        }
+
+        .category-icon-wrapper {
+            width: 70px;
+            height: 70px;
+            background-color: #fff0f3;
+            border-radius: 50%;
+            margin: 0 auto 12px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .category-icon-wrapper img {
+            width: 75%;
+            height: 75%;
+            object-fit: contain;
+        }
+
+        /* PAGE-PAGE CATEGORY SECTION CONTAINER (UNTUK REDIRECT) */
+        .category-page-section {
+            display: none; /* Default disembunyikan, akan aktif via JS jika diklik */
+            padding: 20px 0;
+        }
+
+        .category-page-section.active-page {
+            display: block;
+        }
+
+        /* PRODUCTS GRID */
+        .products-container {
+            padding: 0 8% 40px 8%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 20px;
+            border: 3px solid #ec0b47;
+            padding: 15px;
+            position: relative;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 51, 102, 0.1);
+            border-color: #d50c31;
+        }
+
+        /* Overlay latar belakang semi-transparan */
+.profile-overlay {
+    display: none; /* Tersembunyi secara default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Efek gelap tipis di luar card */
+    z-index: 9999; /* Agar berada di paling depan */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Ketika class 'show' ditambahkan oleh JavaScript, card akan muncul */
+.profile-overlay.show {
+    display: flex;
+}
+
+/* Desain Card (Sesuaikan warna pink & rounded corner-mu) */
+.profile-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+/* Desain lingkaran Avatar */
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    background-color: #FFE3E7;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+}
+
+/* Tombol Edit Profil */
+.btn-edit {
+    background-color: #D34E86;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.btn-edit:hover {
+    background-color: #b83d71;
+}
+        /* --- PERBAIKAN CSS TOMBOL LOVE / WISHLIST HEART --- */
+.wishlist-heart {
+    position: absolute;
+    top: 15px;       /* Sesuaikan jarak dari atas kartu produk */
+    right: 15px;     /* Sesuaikan jarak dari kanan kartu produk */
+    font-size: 22px; /* Ukuran emoji hati */
+    color: #ccc;     /* Warna default saat belum diklik (abu-abu rapi) */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    /* SOLUSI 2: Memastikan posisi hati selalu berada di lapisan paling atas agar bisa diklik */
+    z-index: 10;     
+    background: rgba(255, 255, 255, 0.8); /* Memberi bulatan putih transparan di belakang hati */
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* SOLUSI 1: Mengatur efek saat kursor menempel (Hover) agar TIDAK menghilang */
+.wishlist-heart:hover {
+    transform: scale(1.2);      /* Efek membesar sedikit yang interaktif */
+    color: #ffb3c1;             /* Berubah jadi pink lembut saat didekati kursor */
+    background: #ffffff;        /* Background bulatan tetap putih bersih */
+}
+
+/* Ketika statusnya Aktif (Sudah masuk daftar Wishlist) */
+.wishlist-heart.active {
+    color: #ff4d6d !important;  /* Berubah jadi warna merah pink cerah */
+    background: #ffffff;
+}
+
+/* Styling layout halaman wishlist saat dipanggil */
+#page-wishlist h2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* Mengatur tombol tambah keranjang di dalam wishlist agar melengkung cantik */
+#page-wishlist .product-card button {
+    background: #d8577f;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#page-wishlist .product-card button:hover {
+    background: #ff4d6d; /* Berubah pink cerah saat disentuh */
+}
+
+.product-card {
+    position: relative; /* Wajib ada agar posisi absolut tombol love mengacu pada kotak produk ini */
+    /* ... kode styling kartu produkmu yang lain ... */
+}
+
+        .product-img-box {
+            width: 100%;
+            height: 200px;
+            border-radius: 15px;
+            overflow: hidden;
+            background-color: #fcfcfc;
+            margin-bottom: 15px;
+        }
+
+        .product-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        .product-card:hover .product-img-box img {
+            transform: scale(1.05);
+        }
+
+        .product-card h3 {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-rating {
+            font-size: 15px;
+            color: #fb780d;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .product-rating span.sold {
+            color: #928f8f;
+            font-weight: 500;
+        }
+
+        .product-price {
+            font-size: 16px;
+            color: #ff3366;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .btn-buy-now {
+            width: 100%;
+            background-color: transparent;
+            border: 1.5px solid #ff3366;
+            color: #ff3366;
+            padding: 10px 0;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-buy-now:hover {
+            background-color: #ff33c2;
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 51, 102, 0.2);
+        }
+
+        /* PROMO BANNER KEDALAM */
+        .promo-middle-section {
+            padding: 20px 8%;
+        }
+
+        .promo-middle-card {
+            background: linear-gradient(90deg, #cdb9ef 0%, #c962eb 100%);
+            border-radius: 20px;
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .promo-middle-card h2 {
+            color: #e02df0;
+            font-size: 22px;
+        }
+
+        .promo-middle-card p {
+            color: #0055ff;
+            font-size: 15px;
+            margin-top: 5px;
+        }
+
+        .btn-purple-promo {
+            background-color: #f65cdf;
+            color: white;
+            text-decoration: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-purple-promo:hover {
+            background-color: #7c3aed;
+        }
+
+        #promo-ungu-section {
+    /* Sesuaikan angka dengan tinggi navbar melayang kamu */
+    scroll-margin-top: 150px; 
+}
+
+        #kategori-section {
+            scroll-margin-top: 250px;
+        }
+    
+
+        /* STORE FEATURES BENEFITS */
+        .features-bar {
+            padding: 30px 8%;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            background-color: #f354c6;
+            border-top: 1px solid #f0f0f0;
+            border-bottom: 1px solid #e940a8;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 23%;
+        }
+
+        .feature-icon {
+            font-size: 28px;
+            color: #ff3366;
+        }
+
+        .feature-text h4 {
+            font-size: 14px;
+            color: #fff0f0;
+            margin-bottom: 2px;
+        }
+
+        .feature-text p {
+            font-size: 13px;
+            color: #f7eded;
+        }
+
+
+        /* ===== FOOTER ===== */
+
+.footer{
+    background-color: #f5b6cf;
+    padding: 50px 80px 20px;
+}
+
+.footer-container{
+    display: flex;
+    justify-content: center;
+    gap: 120px;
+    flex-wrap: wrap;
+}
+
+/* ===== KOLOM FOOTER ===== */
+
+.footer-col{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* ===== JUDUL ===== */
+
+.footer-col h3{
+    font-size: 28px;
+    color: black;
+    margin-bottom: 20px;
+    margin-left: 5;
+    text-align: left;
+}
+
+/* ===== LIST ===== */
+
+.footer-col ul{
+    list-style: none;
+    padding-left: 0;
+    margin-left: 0;
+}
+
+.footer-col ul li{
+    margin-bottom: 15px;
+}
+
+/* ===== LINK ===== */
+
+.footer-col ul li a{
+    text-decoration: none;
+    color: #555;
+    font-size: 22px;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover{
+    color: #ff3b7d;
+}
+
+/* ===== COPYRIGHT ===== */
+
+.footer-bottom{
+    border-top: 1px solid #ff5c8a;
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p{
+    color: #777;
+    font-size: 18px;
+}
+        /* FOOTER */
+        footer {
+            padding: 100px;
+            background-color: #f4b8d9;
+            padding: 50px 8% 20px 8%;
+            border-top: 2px solid #ffffff;
+        }
+
+        .footer-box{
+    text-align: right;
+}
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+            margin-bottom: px;
+            flex-wrap: wrap;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 20px;
+        }
+
+        .footer-col.brand-col {
+            flex: 1.5;
+        }
+
+        .footer-col h3 {
+            font-size: 16px;
+            color: #2b2b2b;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .footer-col p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .social-media-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-media-icons a {
+            width: 36px;
+            height: 36px;
+            background-color: #ff3366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .social-media-icons a:hover {
+            background-color: #e62254;
+            transform: scale(1.1);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .menu {
+            margin-right: 10px;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #ff3366;
+            padding-left: 7px;
+        }
+
+        .newsletter-box {
+            display: flex;
+            margin-top: 15px;
+        }
+
+        .newsletter-box input {
+            padding: 12px 15px;
+            border: 1.5px solid #ffb3c1;
+            border-radius: 15px 0 0 15px;
+            outline: none;
+            width: 75%;
+            font-size: 13px;
+        }
+
+        .newsletter-box button {
+            width: 25%;
+            background-color: #ff3366;
+            color: white;
+            border: none;
+            border-radius: 0 15px 15px 0;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .newsletter-box button:hover {
+            background-color: #f0043f;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            border-top: 1px solid #ff0b40;
+            padding-top: 28px;
+            font-size: 14px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="promo-top-bar">🌸 Gratis Ongkir untuk pembelian minimal Rp100.000 🌸</div>
+
+    <header>
+        <div class="navbar-top">
+            <a href="#" class="logo" onclick="showPage('all')">🛍️ Toko Online Tia ♥</a>
+            
+           <div class="search-container">
+    <input type="text" placeholder="Cari produk favorit kamu..." onkeypress="if(event.key === 'Enter') fiturPencarian()">
+    <button onclick="fiturPencarian()">🔍</button>
+</div>
+
+<div class="navbar-item" id="akunBtn" style="display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; color: #4a4a4a; font-size: 16px; font-weight: bold; margin-bottom: -6px; margin-left: 5px; margin-right: 15px;">
+  <span onclick="bukaModalProfilUtama()" style="cursor: pointer;">👤</span>
+    <span>Akun</span>
+</div>
+
+<div class="profile-overlay" id="profileCardContainer">
+    <div class="profile-card">
+        <div class="profile-avatar">
+            <div class="ribbon-icon">🎀</div>
+        </div>
+        <h2 id="nama-user">Tia Cantika</h2>
+        <p class="subtitle">Member Setia TechGirls</p>
+        <hr>
+        
+        <div id="profileViewSection">
+            <div class="profile-details">
+                <p><strong>Email:</strong> <span id="textEmail">tia.toko@email.com</span></p>
+                <p><strong>Alamat:</strong> <span id="textAlamat">Jakarta, Indonesia</span></p>
+                <p><strong>Status Member:</strong> Gold Member 💖</p>
+            </div>
+            <button type="button" onclick="bukaFormEditSekarang()" class="btn-edit">Edit Profil</button>
+        </div>
+
+        <div id="profileEditSection" style="display: none;">
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" id="input-nama" value="Tia Cantika" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="inputEmail" class="form-control-custom" required>
+            </div>
+            <div class="form-group">
+                <label>Alamat</label>
+                <input type="text" id="inputAlamat" class="form-control-custom" required>
+            </div>
+            
+            <div class="action-buttons">
+                <button type="button" onclick="eksekusiUpdateProfil()" class="btn-simpan">Simpan & Selesai</button>
+                <button type="button" onclick="batalEditSekarang()" class="btn-batal">Batal</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Fungsi untuk memicu modal muncul kembali dari Navbar (jika dibutuhkan)
+function bukaModalProfilUtama() {
+    var container = document.getElementById('profileCardContainer');
+    if (container) {
+        container.style.display = 'flex';
+    }
+    document.getElementById('profileViewSection').style.display = 'block';
+    document.getElementById('profileEditSection').style.display = 'none';
+}
+
+// Fungsi membuka form edit
+function bukaFormEditSekarang() {
+    var namaSekarang = document.getElementById('nama-user').innerText;
+    var emailSekarang = document.getElementById('textEmail').innerText;
+    var alamatSekarang = document.getElementById('textAlamat').innerText;
+
+    document.getElementById('input-nama').value = namaSekarang;
+    document.getElementById('inputEmail').value = emailSekarang;
+    document.getElementById('inputAlamat').value = alamatSekarang;
+
+    document.getElementById('profileViewSection').style.display = 'none';
+    document.getElementById('profileEditSection').style.display = 'block';
+}
+
+// FUNGSI INI DIJAMIN MERUBAH DATA KARENA NAMANYA BARU DAN SEGAR
+function eksekusiUpdateProfil() {
+    // Ambil data yang baru saja diketik di kotak putih input
+    var namaKetikbaru = document.getElementById('input-nama').value.trim();
+    var emailKetikbaru = document.getElementById('inputEmail').value.trim();
+    var alamatKetikbaru = document.getElementById('inputAlamat').value.trim();
+
+    // Validasi data kosong
+    if (namaKetikbaru === "" || emailKetikbaru === "" || alamatKetikbaru === "") {
+        alert("Semua data harus diisi lengkap ya!");
+        return;
+    }
+
+    // PAKSA ganti teks nama, email, dan alamat di layar utama secara real-time
+    document.getElementById('nama-user').innerText = namaKetikbaru;
+    document.getElementById('textEmail').innerText = emailKetikbaru;
+    document.getElementById('textAlamat').innerText = alamatKetikbaru;
+
+    // Sembunyikan form edit, tampilkan layar biasa
+    document.getElementById('profileEditSection').style.display = 'none';
+    document.getElementById('profileViewSection').style.display = 'block';
+
+    // Tutup seluruh modal overlay agar tidak menghalangi klik navbar
+    document.getElementById('profileCardContainer').style.display = 'none';
+
+    // Munculkan notifikasi sukses
+    alert("Profil Berhasil Diperbarui! ♥");
+}
+
+// Fungsi batal
+function batalEditSekarang() {
+    document.getElementById('profileEditSection').style.display = 'none';
+    document.getElementById('profileViewSection').style.display = 'block';
+    document.getElementById('profileCardContainer').style.display = 'none';
+    alert("Perubahan dibatalkan.");
+}
+</script>
+ <div onclick="showPage('wishlist')" style="cursor: pointer; display: inline-block; text-align: center; margin: 0 15px; user-select: none;">
+    <span style="font-size: 20px; display: block; margin-bottom: 2px;">❤️</span>
+    <span style="font-size: 14px; font-weight: bold; color: #444; font-family: sans-serif; margin-right: 10px;">
+        Wishlist (<span id="wishlist-count">0</span>)
+    </span>
+</div>
+    
+    <div class="menu-item-vertical" onclick="showPage('keranjang')" style="cursor: pointer;">
+        <span style="position: relative; font-size: large; margin-top: 7px;">
+            🛒<span class="badge-count" id="cart-count">0</span>
+        </span>
+        <span>Keranjang</span>
+    </div>
+</div>
+        </div>
+
+        <nav class="nav-menu-bar" id="top-nav-menu">
+            <a href="#" onclick="showPage('all', this)">Beranda</a>
+           <a href="#" onclick="showPage('katalog', this); return false;">Produk</a>
+            <a href="#kategori-section" onclick="showPage('all', this)">Kategori</a>
+            <a href="#promo-ungu-section" onclick="showPage('all', this)">Promo</a>
+            <a href="#tentang-section" onclick="showPage('all', this)">Tentang Kami</a>
+            <a href="#kontak-section" onclick="showPage('all', this)">Kontak</a>
+        </nav>
+    </header>
+
+    <div id="main-content-wrapper">
+        
+        <section id="page-keranjang" class="category-page-section container my-5" style="display: none; padding: 20px;">
+            <h2 class="mb-4 text-center" style="color: #d8577f; margin-bottom: 20px;">Detail Keranjang Belanja</h2>
+            <div class="row" style="display: flex; flex-wrap: wrap; gap: 20px;">
+                <div class="col-md-8 mb-4" style="flex: 2; min-width: 300px;">
+                    <div class="card shadow-sm p-4" style="background: white; border-radius: 8px; padding: 15px;">
+                        <div class="table-responsive">
+                            <table class="table align-middle" style="width: 100%; border-collapse: collapse; text-align: left;">
+                                <thead>
+                                    <tr style="border-bottom: 2px solid #eee;">
+                                        <th style="padding: 10px;">Produk</th>
+                                        <th style="padding: 10px;">Harga</th>
+                                        <th style="padding: 10px;">Jumlah</th>
+                                        <th style="padding: 10px;">Subtotal</th>
+                                        <th style="padding: 10px;">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabel-isi-keranjang">
+                                    <tbody id="keranjang-produk">
+    </tbody>
+                                    </tbody>
+    
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-4" style="flex: 1; min-width: 250px;">
+                    <div class="card shadow-sm p-4" style="background: white; border-radius: 8px; padding: 15px; border-top: 4px solid #d8577f;">
+                        <h4>Ringkasan Belanja</h4>
+                        <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+                        <div class="d-flex justify-content-between mb-3" style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                            <h5>Total Harga:</h5>
+                            <h5 class="text-danger" id="total-harga-keranjang" style="color: #d8577f; font-weight: bold;">Rp 0</h5>
+                        </div>
+                        
+                        <form id="form-checkout" onsubmit="prosesPembayaran(event)">
+                            <div class="mb-3" style="margin-bottom: 15px;">
+                                <label class="form-label font-weight-bold" style="display: block; margin-bottom: 5px; font-weight: bold;">Metode Pembayaran</label>
+                                <select class="form-select" id="metode-pembayaran" required style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+                                    <option value="">-- Pilih Pembayaran --</option>
+                                    <option value="Transfer Bank">Transfer Bank (BCA/Mandiri)</option>
+                                    <option value="E-Wallet">E-Wallet (Dana/OVO/Gopay)</option>
+                                    <option value="WhatsApp">Konfirmasi Otomatis via WhatsApp</option>
+                                </select>
+                            </div>
+                            
+                       <button type="button" onclick="prosesPembayaran()" class="btn w-100 text-white py-2 fw-bold" style="background-color: #db5289;">
+    Proses Pembayaran
+</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+   <div class="profile-overlay" id="profileCardContainer">
+    <div class="profile-card">
+        <div class="profile-avatar">
+            <div class="ribbon-icon">🎀</div>
+        </div>
+        <h2 id="nama-user">Tia Cantika</h2>
+        <p class="subtitle">Member Setia TechGirls</p>
+        <hr>
+        
+        <div id="profileViewSection">
+            <div class="profile-details">
+                <p><strong>Email:</strong> <span id="textEmail">tia.toko@email.com</span></p>
+                <p><strong>Alamat:</strong> <span id="textAlamat">Jakarta, Indonesia</span></p>
+                <p><strong>Status Member:</strong> Gold Member 💖</p>
+            </div>
+            <button type="button" onclick="editProfil()" class="btn-edit">Edit Profil</button>
+        </div>
+
+        <form id="profileEditSection" style="display: none;">
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" id="input-nama" value="Tia Cantika" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="inputEmail" class="form-control-custom" required>
+            </div>
+            <div class="form-group">
+                <label>Alamat</label>
+                <input type="text" id="inputAlamat" class="form-control-custom" required>
+            </div>
+            
+            <div class="action-buttons">
+                <button type="button" onclick="simpanProfil()" class="btn-simpan">Simpan & Selesai</button>
+                <button type="button" onclick="batalEdit()" class="btn-batal">Batal</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// PENTING: Fungsi ini HARUS dipanggil juga saat kamu mengklik tombol "Akun/Profil" di navbar atas kamu
+// Contoh di tombol navbarmu: <a href="#" onclick="bukaModalProfilUtama()">Akun</a>
+function bukaModalProfilUtama() {
+    var container = document.getElementById('profileCardContainer');
+    if (container) {
+        // Tampilkan kembali seluruh overlay dan kartu profil
+        container.style.removeAttribute ? container.style.removeAttribute('style') : container.style.cssText = '';
+        container.style.display = 'flex'; // atau 'block' sesuai CSS bawaanmu
+    }
+    
+    // Pastikan form kembali ke tampilan profil biasa dulu, bukan mode edit
+    document.getElementById('profileViewSection').style.display = 'block';
+    document.getElementById('profileEditSection').style.display = 'none';
+}
+
+// Fungsi saat klik tombol "Edit Profil"
+function editProfil() {
+    var namaSekarang = document.getElementById('nama-user').innerText;
+    var emailSekarang = document.getElementById('textEmail').innerText;
+    var alamatSekarang = document.getElementById('textAlamat').innerText;
+
+    // Isi kotak input dengan data yang sedang nempel di layar
+    document.getElementById('input-nama').value = namaSekarang;
+    document.getElementById('inputEmail').value = emailSekarang;
+    document.getElementById('inputAlamat').value = alamatSekarang;
+
+    // Tukar posisi tampilan
+    document.getElementById('profileViewSection').style.display = 'none';
+    document.getElementById('profileEditSection').style.display = 'block';
+}
+
+// Fungsi saat klik tombol "Simpan & Selesai"
+function simpanProfil() {
+    var inputNama = document.getElementById('input-nama').value.trim();
+    var inputEmail = document.getElementById('inputEmail').value.trim();
+    var inputAlamat = document.getElementById('inputAlamat').value.trim();
+
+    if (inputNama === "" || inputEmail === "" || inputAlamat === "") {
+        alert("Semua data harus diisi lengkap ya!");
+        return;
+    }
+
+    // 1. UPDATE DATA: Tembak langsung ke elemen teks depan
+    document.getElementById('nama-user').innerText = inputNama;
+    document.getElementById('textEmail').innerText = inputEmail;
+    document.getElementById('textAlamat').innerText = inputAlamat;
+
+    // 2. RESET TAMPILAN INTERNAL: Kembalikan posisi form ke default biasa
+    document.getElementById('profileEditSection').style.display = 'none';
+    document.getElementById('profileViewSection').style.display = 'block';
+
+    // 3. FIX MACET: Sembunyikan TOTAL seluruh container overlay agar layar tidak terhalang/terkunci
+    document.getElementById('profileCardContainer').style.display = 'none';
+
+    // 4. Kasih notifikasi sukses
+    alert("Profil Berhasil Diperbarui! ♥");
+}
+
+// Fungsi saat klik tombol "Batal"
+function batalEdit() {
+    document.getElementById('profileEditSection').style.display = 'none';
+    document.getElementById('profileViewSection').style.display = 'block';
+    
+    // Hancurkan tampilan overlay agar layar tidak terkunci
+    document.getElementById('profileCardContainer').style.display = 'none';
+    
+    alert("Perubahan dibatalkan.");
+}
+</script>
+         <div id="page-wishlist" style="display: none; min-height: 500px; max-width: 1200px; margin: 30px auto; padding: 20px; background-color: #ffffff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); clear: both;">
+    </div>
+
+        <section class="hero-section" id="promo-section">
+            <div class="hero-banner">
+                <div class="hero-text">
+                    <h1>Belanja Mudah,<br><span>Harga Bersahabat</span></h1>
+                    <p>Temukan berbagai produk terbaik pilihan untuk kamu.</p>
+                    <a href="#produk-terlaris-anchor" class="btn-belanja-pink">Belanja Sekarang 🛍️</a>
+                </div>
+                <div class="hero-img-container">
+                    <img src="header6.jpg" alt="Shopping Cart" class="hero-img">
+                </div>
+            </div>
+        </section>
+
+        <section id="kategori-section">
+            <div class="section-header">
+                <div class="section-title">Kategori Populer</div>
+            </div>
+            <div class="categories-container">
+                <a href="#category-title-anchor" class="category-item-card" onclick="showPage('fashion')">
+                    <div class="category-icon-wrapper"><img src="fashion logo.jpg" alt="Fashion"></div>
+                    Fashion
+                </a>
+                <a href="#category-title-anchor" class="category-item-card" onclick="showPage('tas')">
+                    <div class="category-icon-wrapper"><img src="LT3.jpg" alt="Tas"></div>
+                    Tas & Dompet
+                </a>
+                <a href="#category-title-anchor" class="category-item-card" onclick="showPage('kecantikan')">
+                    <div class="category-icon-wrapper"><img src="LK.jpg" alt="Kecantikan"></div>
+                    Kecantikan
+                </a>
+                <a href="#category-title-anchor" class="category-item-card" onclick="showPage('gadget')">
+                    <div class="category-icon-wrapper"><img src="LG.jpg" alt="Gadget"></div>
+                    Gadget
+                </a>
+                <a href="#category-title-anchor" class="category-item-card" onclick="showPage('rumah')">
+                    <div class="category-icon-wrapper"><img src="RT.jpg" alt="Rumah Tangga"></div>
+                    Rumah Tangga
+                </a>
+                <a href="#category-title-anchor" class="category-item-card" onclick="showPage('mainan')">
+                    <div class="category-icon-wrapper"><img src="LM.jpg" alt="Mainan"></div>
+                    Mainan
+                </a>
+            </div>
+        </section>
+
+        <div id="category-title-anchor"></div>
+        
+        <div id="page-fashion" class="category-page-section" style="display: none;">
+            <div class="section-header">
+                <div class="section-title">Kategori: Fashion</div>
+                <a href="#" class="view-all" onclick="showPage('all')">← Kembali ke Beranda</a>
+            </div>
+            
+
+            <div class="product-card">
+    <div class="wishlist-heart" onclick="this.classList.toggle('active'); toggleWishlist('p2', 'Pashmina Ceruty Premium', 35000, this)">❤️</div>
+    
+    <div class="product-img-box">
+        <img src="Pashmina.jpg" alt="Pashmina">
+    </div>
+    <h3>Pashmina Ceruty Premium</h3>
+    <div class="product-rating">⭐ 4.9 | <span class="sold">Terjual 2.3K</span></div>
+    <div class="product-price">Rp35.000</div>
+    <button class="btn-buy-now" onclick="addCart('p1', 'Pashmina Ceruty Premium', 35000)">Beli Sekarang 🛒</button>
+</div>
+            </div>
+        </div>
+
+        <div id="page-tas" class="category-page-section" style="display: none;">
+            <div class="section-header">
+                <div class="section-title">Kategori: Tas & Dompet</div>
+                <a href="#" class="view-all" onclick="showPage('all')">← Kembali ke Beranda</a>
+            </div>
+            <div class="products-container">
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="this.classList.toggle('active')">❤️</div>
+                    <div class="product-img-box"><img src="logo tas2.jpg" alt="Bag"></div>
+                    <h3>Tas Ransel Wanita Aesthetic Pink</h3>
+                    <div class="product-rating">⭐ 4.8 | <span class="sold">Terjual 1.2K</span></div>
+                    <div class="product-price">Rp150.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p2', 'Tas Ransel Wanita Aesthetic Pink', 150000)">Beli Sekarang 🛒</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-kecantikan" class="category-page-section" style="display: none;">
+            <div class="section-header">
+                <div class="section-title">Kategori: Kecantikan</div>
+                <a href="#" class="view-all" onclick="showPage('all')">← Kembali ke Beranda</a>
+            </div>
+            <div class="products-container">
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="this.classList.toggle('active')">❤️</div>
+                    <div class="product-img-box"><img src="skincare.jpg" alt="Skincare"></div>
+                    <h3>Skincare Paket Glow Up</h3>
+                    <div class="product-rating">⭐ 4.7 | <span class="sold">Terjual 950</span></div>
+                    <div class="product-price">Rp120.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p3', 'Skincare Paket Glow Up', 120000)">Beli Sekarang 🛒</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-gadget" class="category-page-section" style="display: none;">
+            <div class="section-header">
+                <div class="section-title">Kategori: Gadget & Aksesoris</div>
+                <a href="#" class="view-all" onclick="showPage('all')">← Kembali ke Beranda</a>
+            </div>
+            <div class="products-container">
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="this.classList.toggle('active')">❤️</div>
+                    <div class="product-img-box"><img src="https://images.unsplash.com/photo-1546054454-aa26e2b734c7?w=400&q=80" alt="Phone"></div>
+                    <h3>Smartphone Pastel Special Edition</h3>
+                    <div class="product-rating">⭐ 4.9 | <span class="sold">Terjual 310</span></div>
+                    <div class="product-price">Rp2.499.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p4', 'Smartphone Pastel Special Edition', 2499000)">Beli Sekarang 🛒</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-rumah" class="category-page-section" style="display: none;">
+            <div class="section-header">
+                <div class="section-title">Kategori: Rumah Tangga</div>
+                <a href="#" class="view-all" onclick="showPage('all')">← Kembali ke Beranda</a>
+            </div>
+            <div class="products-container">
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="this.classList.toggle('active')">❤️</div>
+                    <div class="product-img-box"><img src="lampu.jpg" alt="Lamp"></div>
+                    <h3>Lampu Meja LED Bear Cute</h3>
+                    <div class="product-rating">⭐ 4.6 | <span class="sold">Terjual 870</span></div>
+                    <div class="product-price">Rp45.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p5', 'Lampu Meja LED Bear Cute', 45000)">Beli Sekarang 🛒</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-mainan" class="category-page-section" style="display: none;">
+            <div class="section-header">
+                <div class="section-title">Kategori: Mainan & Hobi</div>
+                <a href="#" class="view-all" onclick="showPage('all')">← Kembali ke Beranda</a>
+            </div>
+            <div class="products-container">
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="this.classList.toggle('active')">❤️</div>
+                    <div class="product-img-box"><img src="https://images.unsplash.com/photo-1559251606-c623743a6d76?w=400&q=80" alt="Toy"></div>
+                    <h3>Boneka Teddy Bear Jumbo</h3>
+                    <div class="product-rating">⭐ 4.8 | <span class="sold">Terjual 540</span></div>
+                    <div class="product-price">Rp99.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p6', 'Boneka Teddy Bear Jumbo', 99000)">Beli Sekarang 🛒</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-katalog-semua" class="category-page-section" style="display: none; padding: 20px 0;">
+            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 2px solid #d8577f; padding-bottom: 10px;">
+                <div class="section-title" style="font-size: 24px; color: #d8577f; font-weight: bold;">🛍️ Semua Koleksi Produk Toko Tia</div>
+                <a href="#" class="view-all" onclick="showPage('all'); return false;" style="color: #666; text-decoration: none; font-weight: bold;">← Kembali ke Beranda</a>
+            </div>
+        <div id="page-wishlist" class="container mt-5" style="display: none; min-height: 450px; padding: 20px;">
+    </div>
+            <div class="products-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;">
+                <div class="product-card">
+                   <div class="wishlist-heart" onclick="toggleWishlist('p1', 'Pashmina Ceruty Premium', 35000, this)">❤️</div>
+                    <div class="product-img-box"><img src="Pashmina.jpg" alt="Produk"></div>
+                    <h3>Pashmina Ceruty Premium</h3>
+                    <div class="product-rating">⭐ 4.9 | <span class="sold">Terjual 2.3K</span></div>
+                    <div class="product-price">Rp35.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p1', 'Pashmina Ceruty Premium', 35000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p11', 'Blouse Wanita Korean Style', 89000)">❤️</div>
+                    <div class="product-img-box"><img src="blouse.jpg" alt="Produk"></div>
+                    <h3>Blouse Wanita Korean Style</h3>
+                    <div class="product-rating">⭐ 4.8 | <span class="sold">Terjual 850</span></div>
+                    <div class="product-price">Rp89.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p11', 'Blouse Wanita Korean Style', 89000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p12', 'Kemeja Over-Sized Linen', 75000)">❤️</div>
+                    <div class="product-img-box"><img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&q=80" alt="Produk"></div>
+                    <h3>Kemeja Over-Sized Linen</h3>
+                    <div class="product-rating">⭐ 4.7 | <span class="sold">Terjual 1.1K</span></div>
+                    <div class="product-price">Rp75.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p12', 'Kemeja Over-Sized Linen', 75000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p13', 'Celana Kulot Highwaist', 65000)">❤️</div>
+                    <div class="product-img-box"><img src="kulot.jpg" alt="Produk"></div>
+                    <h3>Celana Kulot Highwaist</h3>
+                    <div class="product-rating">⭐ 4.6 | <span class="sold">Terjual 990</span></div>
+                    <div class="product-price">Rp65.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p13', 'Celana Kulot Highwaist', 65000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p2', 'Tas Ransel Wanita Aesthetic Pink', 150000)">❤️</div>
+                    <div class="product-img-box"><img src="ransel.jpg" alt="Produk"></div>
+                    <h3>Tas Ransel Wanita Aesthetic</h3>
+                    <div class="product-rating">⭐ 4.8 | <span class="sold">Terjual 1.2K</span></div>
+                    <div class="product-price">Rp150.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p2', 'Tas Ransel Wanita Aesthetic Pink', 150000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p14', 'Sling Bag Minimalis Retro', 45000)">❤️</div>
+                    <div class="product-img-box"><img src="sling bag.jpg" alt="Produk"></div>
+                    <h3>Sling Bag Minimalis Retro</h3>
+                    <div class="product-rating">⭐ 4.7 | <span class="sold">Terjual 620</span></div>
+                    <div class="product-price">Rp45.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p14', 'Sling Bag Minimalis Retro', 45000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p15', 'Tote Bag Kanvas Vintage', 2500)">❤️</div>
+                    <div class="product-img-box"><img src="toogbag.jpg" alt="Produk"></div>
+                    <h3>Tote Bag Kanvas Vintage</h3>
+                    <div class="product-rating">⭐ 4.9 | <span class="sold">Terjual 3.1K</span></div>
+                    <div class="product-price">Rp25.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p15', 'Tote Bag Kanvas Vintage', 25000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p16', 'Dompet Lipat Mini Pastel', 38000)">❤️</div>
+                    <div class="product-img-box"><img src="dompet lipat.jpg" alt="Produk"></div>
+                    <h3>Dompet Lipat Mini Pastel</h3>
+                    <div class="product-rating">⭐ 4.8 | <span class="sold">Terjual 430</span></div>
+                    <div class="product-price">Rp38.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p16', 'Dompet Lipat Mini Pastel', 38000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p3', 'Skincare Paket Glow Up', 120000)">❤️</div>
+                    <div class="product-img-box"><img src="skincare.jpg" alt="Produk"></div>
+                    <h3>Skincare Paket Glow Up</h3>
+                    <div class="product-rating">⭐ 4.7 | <span class="sold">Terjual 950</span></div>
+                    <div class="product-price">Rp120.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p3', 'Skincare Paket Glow Up', 120000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p17', 'Lip Tint Serum Hydrating', 49000)">❤️</div>
+                    <div class="product-img-box"><img src="lip.jpg" alt="Produk"></div>
+                    <h3>Lip Tint Serum Hydrating</h3>
+                    <div class="product-rating">⭐ 4.9 | <span class="sold">Terjual 4.2K</span></div>
+                    <div class="product-price">Rp49.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p17', 'Lip Tint Serum Hydrating', 49000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p18', 'Sunscreen SPF 50++ Mild', 62000)">❤️</div>
+                    <div class="product-img-box"><img src="suncreen.jpg" alt="Produk"></div>
+                    <h3>Sunscreen SPF 50++ Mild</h3>
+                    <div class="product-rating">⭐ 4.8 | <span class="sold">Terjual 1.8K</span></div>
+                    <div class="product-price">Rp62.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p18', 'Sunscreen SPF 50++ Mild', 62000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p19', 'Cushion Foundation Matte', 95000)">❤️</div>
+                    <div class="product-img-box"><img src="cushion.jpg" alt="produk"></div>
+                    <h3>Cushion Foundation Matte</h3>
+                    <div class="product-rating">⭐ 4.6 | <span class="sold">Terjual 710</span></div>
+                    <div class="product-price">Rp95.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p19', 'Cushion Foundation Matte', 95000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p4', 'Smartphone Pastel Special Edition', 2499000)">❤️</div>
+                    <div class="product-img-box"><img src="https://images.unsplash.com/photo-1546054454-aa26e2b734c7?w=400&q=80" alt="Produk"></div>
+                    <h3>Smartphone Pastel Edition</h3>
+                    <div class="product-rating">⭐ 4.9 | <span class="sold">Terjual 310</span></div>
+                    <div class="product-price">Rp2.499.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p4', 'Smartphone Pastel Special Edition', 2499000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p20', 'TWS Bluetooth Earphone Pink', 135000)">❤️</div>
+                    <div class="product-img-box"><img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=400&q=80" alt="Produk"></div>
+                    <h3>TWS Bluetooth Earphone Pink</h3>
+                    <div class="product-rating">⭐ 4.7 | <span class="sold">Terjual 1.5K</span></div>
+                    <div class="product-price">Rp135.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p20', 'TWS Bluetooth Earphone Pink', 135000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p21', 'Casing HP Motif Transparan', 15000)">❤️</div>
+                    <div class="product-img-box"><img src="casing.jpg" alt="Produk"></div>
+                    <h3>Casing HP Motif Transparan</h3>
+                    <div class="product-rating">⭐ 4.8 | <span class="sold">Terjual 5.4K</span></div>
+                    <div class="product-price">Rp15.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p21', 'Casing HP Motif Transparan', 15000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p22', 'Stand Holder Meja Phone', 12500)">❤️</div>
+                    <div class="product-img-box"><img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&q=80" alt="Produk"></div>
+                    <h3>Stand Holder Meja Phone</h3>
+                    <div class="product-rating">⭐ 4.6 | <span class="sold">Terjual 2.1K</span></div>
+                    <div class="product-price">Rp12.500</div>
+                    <button class="btn-buy-now" onclick="addCart('p22', 'Stand Holder Meja Phone', 12500)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p5', 'Lampu Meja LED Bear Cute', 45000)">❤️</div>
+                    <div class="product-img-box"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=400&q=80" alt="Produk"></div>
+                    <h3>Lampu Meja LED Bear Cute</h3>
+                    <div class="product-rating">⭐ 4.6 | <span class="sold">Terjual 870</span></div>
+                    <div class="product-price">Rp45.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p5', 'Lampu Meja LED Bear Cute', 45000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p6', 'Boneka Teddy Bear Jumbo', 99000)">❤️</div>
+                    <div class="product-img-box"><img src="boneka.jpg" alt="Produk"></div>
+                    <h3>Boneka Teddy Bear Jumbo</h3>
+                    <div class="product-rating">⭐ 4.8 | <span class="sold">Terjual 540</span></div>
+                    <div class="product-price">Rp99.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p6', 'Boneka Teddy Bear Jumbo', 99000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p23', 'Botol Minum Tumbler Pastel 1L', 35000)">❤️</div>
+                    <div class="product-img-box"><img src="tumbler.jpg" alt="Produk"></div>
+                    <h3>Botol Minum Tumbler 1L</h3>
+                    <div class="product-rating">⭐ 4.9 | <span class="sold">Terjual 1.9K</span></div>
+                    <div class="product-price">Rp35.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p23', 'Botol Minum Tumbler Pastel 1L', 35000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="toggleWishlist('p24', 'Kipas Angin Portable Mini USB', 28000)">❤️</div>
+                    <div class="product-img-box"><img src="kipas.jpg" alt="Produk"></div>
+                    <h3>Kipas Angin Portable</h3>
+                    <div class="product-rating">⭐ 4.7 | <span class="sold">Terjual 3.4K</span></div>
+                    <div class="product-price">Rp28.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p24', 'Kipas Angin Portable Mini USB', 28000)">Beli Sekarang 🛒</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="default-products-section">
+            <div class="section-header" id="produk-terlaris-anchor">
+                <div class="section-title">Produk Terlaris</div>
+                <a href="#" class="view-all" onclick="showPage('katalog'); return false;">Lihat Semua →</a>
+            </div>
+            <div class="products-container">
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="this.classList.toggle('active')">❤️</div>
+                    <div class="product-img-box"><img src="ransel wanita.jpg" alt="Bag"></div>
+                    <h3>Tas Ransel Wanita</h3>
+                    <div class="product-rating">⭐ 4.8 | <span class="sold">Terjual 1.2K</span></div>
+                    <div class="product-price">Rp150.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p7', 'Tas Ransel Wanita', 150000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="this.classList.toggle('active')">❤️</div>
+                    <div class="product-img-box"><img src="viscose.jpg" alt="Pashmina"></div>
+                    <h3>Pashmina Viscose</h3>
+                    <div class="product-rating">⭐ 4.9 | <span class="sold">Terjual 2.3K</span></div>
+                    <div class="product-price">Rp35.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p8', 'viscose', 35000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="this.classList.toggle('active')">❤️</div>
+                    <div class="product-img-box"><img src="skincare.jpg" alt="Skincare"></div>
+                    <h3>Skincare Paket Glow</h3>
+                    <div class="product-rating">⭐ 4.7 | <span class="sold">Terjual 950</span></div>
+                    <div class="product-price">Rp120.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p9', 'Skincare Paket Glow', 120000)">Beli Sekarang 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="wishlist-heart" onclick="this.classList.toggle('active')">❤️</div>
+                    <div class="product-img-box"><img src="lampu led.jpg" alt="Lamp"></div>
+                    <h3>Lampu Meja LED</h3>
+                    <div class="product-rating">⭐ 4.6 | <span class="sold">Terjual 870</span></div>
+                    <div class="product-price">Rp45.000</div>
+                    <button class="btn-buy-now" onclick="addCart('p10', 'Lampu Meja LED', 45000)">Beli Sekarang 🛒</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="promo-middle-section" id="promo-ungu-section">
+            <div class="promo-middle-card">
+                <div>
+                    <h2>Dapatkan Promo Menarik Setiap Hari!</h2>
+                    <p>Jangan lewatkan penawaran spesial hanya untuk kamu.</p>
+                </div>
+                <a href="#" class="btn-purple-promo" onclick="alert('Kode voucher kamu: TIACUTE50% 💖')">Cek Promo Sekarang ✨</a>
+            </div>
+        </section>
+
+        <section class="features-bar">
+            <div class="feature-item">
+                <div class="feature-icon">🚚</div>
+                <div class="feature-text">
+                    <h4>Gratis Ongkir</h4>
+                    <p>Min. belanja Rp100.000</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🛡️</div>
+                <div class="feature-text">
+                    <h4>Produk Original</h4>
+                    <p>100% Original Berkualitas</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🎧</div>
+                <div class="feature-text">
+                    <h4>Customer Service</h4>
+                    <p>Aktif Jam Kerja Siap Bantu</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🔄</div>
+                <div class="feature-text">
+                    <h4>Garansi Return</h4>
+                    <p>Pengembalian S&K Berlaku</p>
+                </div>
+            </div>
+        </section>
+
+
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col brand-col" id="tentang-section">
+                <a href="#" class="logo">🛍️ Toko Online Tia ♥</a>
+                <p style="margin-top: 15px;">Toko Online Tia adalah toko belanja online terpercaya yang menyediakan berbagai produk berkualitas dengan harga terbaik.</p>
+                <div class="social-media-icons" id="kontak-section">
+                   <a href="#" onclick="alert('Menuju Instagram Toko!')" style="text-decoration: none;">
+              <i class="bi bi-instagram" style="font-size: 20px; color: white; vertical-align: middle;"></i>
+              </a>    
+                   <a href="#" onclick="alert('Menuju Facebook Toko!')" style="text-decoration: none;">
+    <i class="bi bi-facebook" style="font-size: 20px; color: white; vertical-align: middle;"></i>
+</a>
+                   <a href="#" onclick="alert('Menuju TikTok Toko!')" style="text-decoration: none;">
+    <i class="bi bi-tiktok" style="font-size: 20px; color: white; vertical-align: middle;"></i>
+</a>
+                   <a href="#" onclick="alert('Menuju WhatsApp Toko!')" style="text-decoration: none;">
+    <i class="bi bi-whatsapp" style="font-size: 20px; color: white; vertical-align: middle;"></i>
+</a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Menu</h3>
+                <ul>
+                    <li><a href="#" onclick="showPage('all')">Beranda</a></li>
+                    <li><a href="#" onclick="showPage('katalog', this)">Produk</a></li>
+                    <li><a href="#kategori-section" onclick="showPage('all')">Kategori</a></li>
+                    <li><a href="#promo-ungu-section" onclick="showPage('all')">Promo</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Bantuan</h3>
+                <ul>
+                    <li><a href="#" onclick="alert('Halaman FAQ Bantuan!')">FAQ</a></li>
+                    <li><a href="#" onclick="alert('Panduan Cara Belanja!')">Cara Belanja</a></li>
+                    <li><a href="#" onclick="alert('Detail Sistem Pengiriman!')">Pengiriman</a></li>
+                    <li><a href="#" onclick="alert('Kebijakan Retur & Refund!')">Retur & Refund</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Dapatkan info promo terbaru dari kami!</p>
+                <div class="newsletter-box">
+                    <input type="email" placeholder="Masukkan email kamu...">
+                    <button onclick="alert('Terima kasih sudah subscribe newsletter kami! 💖')">Kirim</button>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+        <div class="footer-copyright">
+            <p>&copy; 2026 Toko Online Tia. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+
+
+
+<script>
+// =========================================================================
+// TOKO ONLINE TIA - SCRIPT REVISI TOTAL (WISHLIST & ROUTER SINKRON 100%)
+// =========================================================================
+
+// 1. INISIALISASI DATA GLOBAL (DI LUAR FUNGSI AGAR TIDAK ERROR)
+if (!window.wishlist) {
+    window.wishlist = JSON.parse(localStorage.getItem('techgirls_wishlist')) || [];
+}
+if (!window.cart) {
+    window.cart = JSON.parse(localStorage.getItem('techgirls_cart')) || [];
+}
+
+// Data master produk untuk acuan fitur Pencarian
+const MASTER_PRODUCTS = [
+    { id: 'p1', nama: 'Pashmina Ceruty Premium', harga: 35000 },
+    { id: 'p2', nama: 'Tas Ransel Wanita Aesthetic Pink', harga: 150000 },
+    { id: 'p3', nama: 'Kemeja Over-Sized Linen', harga: 110000 },
+    { id: 'p4', nama: 'Celana Kulot Highwaist', harga: 99000 },
+    { id: 'p5', nama: 'Tas Ransel Wanita Aesthetic', harga: 150000 },
+    { id: 'p6', nama: 'Lampu Meja LED', harga: 45000 },
+    { id: 'p11', nama: 'Blouse wanita korean style', harga: 89000 },
+    { id: 'p12', nama: 'Kemeja Over-Sized Linen', harga: 75000 },
+    { id: 'p13', nama: 'Celana Kulot Highwaist', harga: 65000 },
+    { id: 'p14', nama: 'Sling Bag Minimalis Retro', harga: 45000 },
+    { id: 'p15', nama: 'Tote Bag Kanvas Vintage', harga: 25000 },
+    { id: 'p16', nama: 'Dompet Lipat Mini Pastel', harga: 48000},
+    { id: 'p8', nama: 'Pashmina Viscose', harga: 35000},
+    { id: 'p22', nama: 'Stand Holder Meja Phone', harga: 12500},
+    { id: 'p9', nama: 'Skincare Paket Glow', harga: 120000},
+    { id: 'p10', nama: 'Lampu Meja LED', harga: 45000},
+    { id: 'p24', nama: 'Kipas Angin Portable Mini USB', harga:  28000},
+    { id: 'p23', nama: 'Botol Minum Tumbler Pastel 1L', harga:  35000},
+   { id:  'p8', nama: 'viscose',harga:  35000},
+    { id: 'p6', nama: 'Boneka Teddy Bear Jumbo',harga: 99000},
+
+];
+
+// 2. SYSTEM ROUTER (PINDAH HALAMAN BERSIH)
+function showPage(pageId, element) {
+    // Sembunyikan semua section kategori tambahan jika ada
+    const categoryPages = document.querySelectorAll('.category-page-section');
+    categoryPages.forEach(p => p.style.display = 'none');
+    
+    // Atur efek aktif menu navigasi jika element dikirim
+    if (element && element.tagName === 'A') {
+        const menuLinks = document.querySelectorAll('#top-nav-menu a');
+        menuLinks.forEach(link => link.classList.remove('active'));
+        element.classList.add('active');
+    }
+
+    // Mengambil semua selektor komponen utama beranda website kamu
+    const defaultProducts = document.getElementById('default-products-section') || document.querySelector('.katalog-produk-utama') || document.querySelector('[class*="Koleksi Produk"]');
+    const promoSection = document.getElementById('promo-section') || document.getElementById('promo-ungu-section') || document.querySelector('.promo-banner-container') || document.querySelector('[style*="background: linear-gradient"]');
+    const kategoriSection = document.getElementById('kategori-section') || document.querySelector('.kategori-populer-section') || document.querySelector('[class*="Kategori"]');
+    const keunggulanToko = document.getElementById('keunggulan-section') || document.querySelector('[style*="background-color: #f755a9"]') || document.querySelector('[style*="background-color: #ff4da6"]');
+    const targetKatalog = document.getElementById('page-katalog-semua');
+    const halamanKeranjang = document.getElementById('page-interaktif') || document.getElementById('page-keranjang');
+    const halamanWishlist = document.getElementById('page-wishlist');
+
+    // FIX ROUTER: Sembunyikan SEMUA elemen utama saat masuk halaman khusus agar tidak menggantung di bawah
+    if (defaultProducts) defaultProducts.style.display = 'none';
+    if (promoSection) promoSection.style.display = 'none';
+    if (kategoriSection) kategoriSection.style.display = 'none';
+    if (keunggulanToko) keunggulanToko.style.display = 'none';
+    if (targetKatalog) targetKatalog.style.display = 'none';
+    if (halamanKeranjang) halamanKeranjang.style.display = 'none';
+    if (halamanWishlist) halamanWishlist.style.display = 'none';
+    
+    // Logika menampilkan halaman target yang dipilih
+    if (pageId === 'all') {
+        if (defaultProducts) defaultProducts.style.display = 'block';
+        if (promoSection) promoSection.style.display = 'block';
+        if (kategoriSection) kategoriSection.style.display = 'block';
+        if (keunggulanToko) keunggulanToko.style.display = 'block';
+    } 
+    else if (pageId === 'keranjang') {
+        if (halamanKeranjang) {
+            halamanKeranjang.style.display = 'block'; 
+            renderKeranjang();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    } 
+    else if (pageId === 'wishlist') {
+        if (halamanWishlist) {
+            halamanWishlist.style.display = 'block';
+            renderWishlist(); // Gambar produk kesukaan terbaru
+            window.scrollTo({ top: 0, behavior: 'smooth' }); // Naikkan layar otomatis ke atas
+        }
+    }
+    else if (pageId === 'katalog') {
+        if (targetKatalog) {
+            targetKatalog.style.display = 'block';
+            setTimeout(() => {
+                const navbarHeight = 90;
+                const elementPosition = targetKatalog.getBoundingClientRect().top + window.pageYOffset;
+                window.scrollTo({ top: elementPosition - navbarHeight, behavior: 'smooth' });
+            }, 50);
+        }
+    }
+}
+
+// 3. FITUR PENCARIAN PRODUK
+function fiturPencarian() {
+    const inputSearch = document.querySelector('.search-container input') || document.querySelector('input[placeholder*="Cari produk"]');
+    if (!inputSearch) return;
+
+    const kataKunci = inputSearch.value.trim().toLowerCase();
+
+    if (kataKunci === "") {
+        alert("Silakan ketik nama produk yang ingin dicari terlebih dahulu! 😊");
+        return;
+    }
+
+    const hasilCari = MASTER_PRODUCTS.filter(produk => produk.nama.toLowerCase().includes(kataKunci));
+
+    if (hasilCari.length === 0) {
+        alert("Maaf, produk yang Anda cari tidak tersedia 😢");
+    } else {
+        showPage('katalog');
+        const productCards = document.querySelectorAll('.product-card');
+        productCards.forEach(card => {
+            const teksKartu = card.innerText.toLowerCase();
+            if (teksKartu.includes(kataKunci)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+}
+
+// 4. FITUR WISHLIST & TOMBOL LOVE
+function toggleWishlist(idProduk, namaProduk, hargaProduk, elementTombol) {
+    const index = wishlist.findIndex(item => item.id === idProduk);
+
+    if (index > -1) {
+        // Jika produk sudah ada, hapus dari wishlist
+        wishlist.splice(index, 1);
+        alert(`💔 ${namaProduk} dihapus dari Wishlist.`);
+        if (elementTombol) elementTombol.classList.remove('active'); 
+    } else {
+        // Jika belum ada, tambahkan ke wishlist
+        wishlist.push({ id: idProduk, nama: namaProduk, harga: hargaProduk });
+        alert(`💖 ${namaProduk} berhasil ditambahkan ke Wishlist kamu!`);
+        if (elementTombol) elementTombol.classList.add('active');
+    }
+
+    // Simpan ke LocalStorage & perbarui counter angka badge navbar
+    localStorage.setItem('techgirls_wishlist', JSON.stringify(wishlist));
+    updateCartBadge();
+
+    // Jika user sedang berada di halaman wishlist, refresh tampilannya secara live
+    let halamanWishlist = document.getElementById('page-wishlist');
+    if (halamanWishlist && halamanWishlist.style.display === 'block') {
+        renderWishlist();
+    }
+}
+
+  function renderWishlist() {
+    const penampungWishlist = document.getElementById('page-wishlist');
+    if (!penampungWishlist) return;
+
+    // Kita buat tampilan yang SAMA PERSIS dengan gaya tabel keranjangmu
+    let htmlContent = `
+        <div style="max-width: 900px; margin: 20px auto; padding: 20px;">
+            <h2 style="text-align:center; color:#d8577f; margin-bottom: 20px;">Detail Wishlist Saya</h2>
+            <table style="width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <thead>
+                    <tr style="background-color: #f8f8f8; text-align: left;">
+                        <th style="padding: 15px;">Produk</th>
+                        <th style="padding: 15px;">Harga</th>
+                        <th style="padding: 15px;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tabel-isi-wishlist">
+    `;
+
+    if (wishlist.length === 0) {
+        htmlContent += `<tr><td colspan="3" style="text-align: center; padding: 30px; color: #666;">Wishlist Anda masih kosong 💖</td></tr>`;
+    } else {
+        wishlist.forEach((item, index) => {
+            htmlContent += `
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 15px;"><strong>${item.nama}</strong></td>
+                    <td style="padding: 15px;">Rp ${item.harga.toLocaleString('id-ID')}</td>
+                    <td style="padding: 15px;">
+                        <button onclick="addCart('${item.id}', '${item.nama}', ${item.harga})" style="background:#d8577f; color:#fff; border:none; padding:5px 10px; border-radius:5px; cursor:pointer; margin-right:5px;">🛒</button>
+                        <button onclick="hapusDariWishlist(${index})" style="background:none; border:none; color:#ff4d4d; cursor:pointer; font-size:18px;">❌</button>
+                    </td>
+                </tr>`;
+        });
+    }
+
+    htmlContent += `</tbody></table></div>`;
+    penampungWishlist.innerHTML = htmlContent;
+}
+
+// Tambahan: fungsi hapus yang simpel
+function hapusDariWishlist(index) {
+    wishlist.splice(index, 1);
+    localStorage.setItem('techgirls_wishlist', JSON.stringify(wishlist));
+    updateCartBadge(); // Update angka di navbar
+    renderWishlist();  // Refresh tabel
+}
+// Sinkronisasi status warna aktif merah ikon hati halaman depan dengan memori browser
+function updateLoveButtonsUI() {
+    const allHearts = document.querySelectorAll('.wishlist-heart');
+    allHearts.forEach(heart => heart.classList.remove('active'));
+
+    wishlist.forEach(item => {
+        const btnLove = document.querySelector(`[onclick*="'${item.id}'"].wishlist-heart`) || 
+                        document.querySelector(`[onclick*="${item.id}"].wishlist-heart`);
+        if (btnLove) {
+            btnLove.classList.add('active'); 
+        }
+    });
+}
+
+// 5. MANAGEMENT DATA BADGE (COUNTER NAV) & KERANJANG
+function updateCartBadge() {
+    // Perbarui angka counter keranjang di navbar
+    const totalItem = cart.reduce((sum, item) => sum + item.jumlah, 0);
+    const cartBadge = document.getElementById('cart-count');
+    if (cartBadge) cartBadge.innerText = totalItem;
+    
+    // Perbarui angka counter wishlist di navbar (ID disesuaikan ke 'wishlist-count')
+    const wishlistBadge = document.getElementById('wishlist-count');
+    if (wishlistBadge) wishlistBadge.innerText = wishlist.length;
+
+    // Sinkronkan visual tombol hati halaman depan
+    updateLoveButtonsUI();
+}
+
+function addCart(idProduk, namaProduk, hargaProduk) {
+    const produkSama = cart.find(item => item.id === idProduk);
+    if (produkSama) {
+        produkSama.jumlah += 1; 
+    } else {
+        cart.push({ id: idProduk, nama: namaProduk, harga: hargaProduk, jumlah: 1 });
+    }
+    localStorage.setItem('techgirls_cart', JSON.stringify(cart));
+    updateCartBadge();
+    alert(`✨ ${namaProduk} ✨ berhasil ditambahkan ke keranjang! 🛒💖`);
+}
+
+function renderKeranjang() {
+    const tabelIsi = document.getElementById('tabel-isi-keranjang');
+    const totalHargaElement = document.getElementById('total-harga-keranjang');
+    if (!tabelIsi) return; 
+
+    if (cart.length === 0) {
+        tabelIsi.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 30px; color: #666;">Keranjang belanja Anda masih kosong (0) 🛍️</td></tr>`;
+        if (totalHargaElement) totalHargaElement.innerText = "Rp 0";
+        return;
+    }
+
+    let htmlSempurna = '';
+    let grandTotal = 0;
+
+    cart.forEach((item, index) => {
+        const subtotal = item.harga * item.jumlah;
+        grandTotal += subtotal;
+        htmlSempurna += `
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 12px;"><strong>${item.nama}</strong></td>
+                <td style="padding: 12px;">Rp ${item.harga.toLocaleString('id-ID')}</td>
+                <td style="padding: 12px;">
+                    <input type="number" value="${item.jumlah}" min="1" max="99" style="width: 60px; padding: 4px; text-align: center; border: 1px solid #ccc; border-radius: 4px;" onchange="ubahJumlahItem(${index}, this.value)">
+                </td>
+                <td style="padding: 12px; color: #d8577f; font-weight: bold;">Rp ${subtotal.toLocaleString('id-ID')}</td>
+                <td style="padding: 12px;">
+                    <button onclick="hapusItemKeranjang(${index})" style="background: none; border: none; color: #ff4d4d; cursor: pointer; font-size: 16px;">❌</button>
+                </td>
+            </tr>`;
+    });
+    tabelIsi.innerHTML = htmlSempurna;
+    if (totalHargaElement) totalHargaElement.innerText = `Rp ${grandTotal.toLocaleString('id-ID')}`;
+}
+
+function ubahJumlahItem(index, volumeBaru) {
+    let jumlah = parseInt(volumeBaru);
+    if (isNaN(jumlah) || jumlah < 1) jumlah = 1;
+    cart[index].jumlah = jumlah;
+    localStorage.setItem('techgirls_cart', JSON.stringify(cart));
+    updateCartBadge();
+    renderKeranjang();
+}
+
+function hapusItemKeranjang(index) {
+    cart.splice(index, 1);
+    localStorage.setItem('techgirls_cart', JSON.stringify(cart));
+    updateCartBadge();
+    renderKeranjang(); 
+}
+
+// Fungsi yang dijalankan saat tombol "Beli Sekarang" atau "Produk" diklik
+function tambahKeKeranjang(idProduk, namaProduk, hargaProduk, gambarProduk) {
+    // 1. Ambil data keranjang yang sudah ada di localStorage, jika belum ada buat array kosong []
+    let keranjang = JSON.parse(localStorage.getItem('keranjang belanja')) || [];
+
+    // 2. Cek apakah produk yang diklik SUDAH ADA di dalam keranjang
+    let produkSama = keranjang.find(item => item.id === idProduk);
+
+    if (produkSama) {
+        // Jika sudah ada, cukup tambahkan jumlahnya (quantity) sebanyak 1
+        produkSama.jumlah += 1;
+    } else {
+        // Jika BENAR-BENAR BARU, buat objek produk baru dengan jumlah awal 1
+        let produkBaru = {
+            id: idProduk,
+            nama: namaProduk,
+            harga: hargaProduk,
+            gambar: gambarProduk,
+            jumlah: 1 // Menjamin dimulai dari angka 1
+        };
+        // Masukkan produk baru tersebut ke dalam array keranjang
+        keranjang.push(produkBaru);
+    }
+
+    // 3. Simpan kembali data keranjang yang sudah diperbarui ke localStorage
+    localStorage.setItem('keranjang belanja', JSON.stringify(keranjang));
+
+    // 4. Alihkan halaman langsung ke halaman keranjang belanja
+    window.location.href = 'keranjang.html'; // Sesuaikan dengan nama file keranjangmu (.html / .php)
+}
+
+
+
+// JALANKAN OTOMATIS SAAT HALAMAN SELESAI DIMUAT BROWSER
+document.addEventListener('DOMContentLoaded', () => {
+    updateCartBadge();
+});
+</script>
+</body>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+    const akunBtn = document.getElementById("akunBtn");
+    const profileCardContainer = document.getElementById("profileCardContainer");
+
+    // 1. Ketika menu Akun diklik, munculkan card
+    akunBtn.addEventListener("click", function(event) {
+        event.stopPropagation(); // Mencegah event bubbling
+        profileCardContainer.classList.toggle("show");
+    });
+
+    // 2. Ketika mengklik area di luar card, sembunyikan kembali card-nya
+    window.addEventListener("click", function(event) {
+        if (!profileCardContainer.contains(event.target) && event.target !== akunBtn) {
+            profileCardContainer.classList.remove("show");
+        }
+    });
+});
+</script>
+<script>
+function editProfil() {
+    // 1. Ambil elemen teks nama yang ada di layar
+    var elemenNama = document.getElementById('nama-user');
+    
+    if (elemenNama) {
+        // Ambil nama yang sekarang sedang tampil sebagai nilai awal di dalam kotak input
+        var namaSekarang = elemenNama.innerText;
+        
+        // 2. Munculkan kotak input (prompt) untuk mengetik nama baru
+        var namaBaru = prompt("Masukkan nama profil baru Anda:", namaSekarang);
+        
+        // 3. Validasi: Jika user mengisi nama baru dan tidak menekan tombol 'Cancel'
+        if (namaBaru !== null && namaBaru.trim() !== "") {
+            // Ubah teks di layar secara instan menggunakan nama baru
+            elemenNama.innerText = namaBaru;
+            
+            // Opsional: Berikan notifikasi sukses kecil
+            alert("Nama profil berhasil diperbarui menjadi: " + namaBaru);
+        }
+    }
+}
+</script>
+</body>
+<script>
+    // 1. Fungsi saat tombol "Edit Profil" diklik
+    function mulaiEdit() {
+        // Ambil teks yang tampil saat ini
+        var namaSkg = document.getElementById("displayNama").innerText;
+        var emailSkg = document.getElementById("textEmail").innerText;
+        var alamatSkg = document.getElementById("textAlamat").innerText;
+
+        // Pindahkan teks tersebut ke dalam kotak form input
+        document.getElementById("inputNama").value = namaSkg;
+        document.getElementById("inputEmail").value = emailSkg;
+        document.getElementById("inputAlamat").value = alamatSkg;
+
+        // Sembunyikan teks info, lalu munculkan form inputan
+        document.getElementById("profileViewSection").style.display = "none";
+        document.getElementById("profileEditSection").style.display = "block";
+    }
+
+    // 2. Fungsi saat tombol "Batal" diklik
+    function batalEdit() {
+        document.getElementById("profileViewSection").style.display = "block";
+        document.getElementById("profileEditSection").style.display = "none";
+    }
+
+</script>
+
+<script>
+function prosesPembayaran() {
+    
+    // 1. Validasi: Cek apakah keranjang memang kosong atau tidak
+    var tabelIsi = document.getElementById('tabel-isi-keranjang');
+    var tabelProduk = document.getElementById('keranjang-produk');
+    
+    // Ambil baris produk yang ada di dalam tabel
+    var jumlahBaris = document.querySelectorAll('#tabel-isi-keranjang tr, #keranjang-produk tr').length;
+    
+    if (jumlahBaris === 0) {
+        alert('Keranjang belanja Anda masih kosong!');
+        return;
+    }
+
+    // 2. Munculkan notifikasi transaksi berhasil
+    alert('Transaksi Berhasil! Terima kasih telah berbelanja di Toko Online Tia ♥');
+
+    // 3. Kosongkan seluruh isi baris produk di dalam keranjang
+    if (tabelIsi) {
+        tabelIsi.innerHTML = '';
+    }
+    if (tabelProduk) {
+        tabelProduk.innerHTML = '';
+    }
+
+    // 4. Reset angka total harga ringkasan belanjaan menjadi Rp 0
+    var totalHarga = document.getElementById('total-harga-keranjang');
+    if (totalHarga) {
+        totalHarga.innerText = 'Rp 0';
+    }
+
+    // 5. Reset angka badge keranjang merah di bagian atas (navbar) menjadi 0
+    var badgeKeranjang = document.getElementById('cart-count');
+    if (badgeKeranjang) {
+        badgeKeranjang.innerText = '0';
+    }
+}
+</script>
+
+
+<script>
+function tampilkanSukses(event) {
+    event.preventDefault(); 
+    
+    Swal.fire({
+        title: 'Transaksi Berhasil!',
+        text: 'Terima kasih telah berbelanja di Toko Online Tia ♥',
+        icon: 'success',
+        confirmButtonColor: '#db5289', 
+        confirmButtonText: 'Selesai',
+        allowOutsideClick: false 
+    }).then((result) => {
+        if (result.isConfirmed) {
+            // Menggunakan ./ untuk memastikan kembali ke root folder web Anda
+            window.location.href = './index.php';
+        }
+    });
+}
+</script>
+</script>
+</html>
